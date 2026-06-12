@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>智旅非遗 · 首页</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 首页专用：覆盖 body 的 max-width，改用内部容器居中 */
+        body.index-page {
+            max-width: none;
+            margin: 0;
+            background: #E8E3D8;
+        }
+        .app-container {
+            max-width: 750px;
+            margin: 0 auto;
+            background: var(--bg);
+            min-height: 100vh;
+            position: relative;
+            padding-top: 56px;
+            padding-bottom: 80px;
+        }
+        /* 首页标题栏 - 使用 fixed 定位，与 tab-bar 居中方式一致 */
+        .home-header {
+            background: linear-gradient(135deg, #1B6B4A 0%, #144D35 100%);
+            color: white;
+            padding: 14px 20px;
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 750px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 12px rgba(27,107,74,0.3);
+        }
+        .home-header .brand {
+            font-weight: 700;
+            font-size: 17px;
+            letter-spacing: 2px;
+            white-space: nowrap;
+        }
+        .home-header .nav-links {
+            display: flex;
+            justify-content: space-around;
+            flex: 1;
+        }
+        .home-header .nav-links span {
+            cursor: pointer;
+            padding: 5px 9px;
+            font-size: 13px;
+            border-radius: 6px;
+            opacity: 0.75;
+            transition: opacity 0.2s;
+            white-space: nowrap;
+        }
+        .home-header .nav-links span.active {
+            opacity: 1;
+            font-weight: 600;
+            border-bottom: 2px solid white;
+        }
+    </style>
+</head>
+<body class="index-page">
+
+    <div class="app-container">
+
+        <!-- 标题栏 -->
+        <div class="home-header">
+            <div class="brand">智旅非遗</div>
+            <div class="nav-links">
+                <span class="active" onclick="go('/index.html')">首页</span>
+                <span onclick="go('/map.html')">非遗地图</span>
+                <span onclick="go('/experience.html')">体验预约</span>
+                <span onclick="go('/mall.html')">文创商城</span>
+                <span onclick="go('/profile.html')">我的</span>
+            </div>
+        </div>
+
+        <!-- Banner -->
+        <div class="banner" style="padding:50px 20px 70px;">
+            <h2>智旅非遗 · 临沭试点</h2>
+            <p>区块链赋能非遗活态传承</p>
+        </div>
+
+        <!-- AI Banner -->
+        <div class="ai-banner" onclick="go('/ai.html')">
+            <div class="ai-banner-icon"><i class="fas fa-robot"></i></div>
+            <div class="ai-banner-content">
+                <div class="ai-banner-title">AI 智能助手</div>
+                <div class="ai-banner-desc">本地知识库 + 云端 AI 双引擎，即时响应您的非遗问题</div>
+            </div>
+            <div class="ai-banner-arrow">›</div>
+        </div>
+
+        <!-- 智能推荐 -->
+        <div class="smart-recommend">
+            <div class="recommend-header">
+                <i class="fas fa-bullseye"></i> 智能推荐
+                <span style="font-size:10px;background:rgba(255,255,255,0.18);padding:2px 10px;border-radius:10px;">实时计算</span>
+            </div>
+            <div class="recommend-cards">
+                <div class="recommend-card" onclick="go('/experience.html')">
+                    <div class="recommend-icon"><i class="fas fa-leaf"></i></div>
+                    <div class="recommend-name">柳编研学体验</div>
+                    <div class="recommend-price">¥298 起</div>
+                </div>
+                <div class="recommend-card" onclick="go('/experience.html')">
+                    <div class="recommend-icon"><i class="fas fa-people-group"></i></div>
+                    <div class="recommend-name">亲子手作体验</div>
+                    <div class="recommend-price">¥198 起</div>
+                </div>
+                <div class="recommend-card" onclick="go('/mall.html')">
+                    <div class="recommend-icon"><i class="fas fa-ribbon"></i></div>
+                    <div class="recommend-name">虎头帽文创</div>
+                    <div class="recommend-price">¥128 起</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 非遗项目 -->
+        <div class="section">
+            <div class="section-title">
+                非遗项目
+                <span class="ai-tag">AI 精选</span>
+            </div>
+            <div class="card-grid">
+                <div class="card" onclick="go('/project.html')">
+                    <div class="card-icon"><i class="fas fa-leaf"></i></div>
+                    <div class="card-name">临沭柳编</div>
+                    <div class="card-tag">省级非遗 · 传统手工艺</div>
+                </div>
+                <div class="card" onclick="go('/project2.html')">
+                    <div class="card-icon"><i class="fas fa-ribbon"></i></div>
+                    <div class="card-name">临沭虎头帽</div>
+                    <div class="card-tag">省级非遗 · 民俗文化</div>
+                </div>
+                <div class="card" onclick="go('/project.html')">
+                    <div class="card-icon"><i class="fas fa-scissors"></i></div>
+                    <div class="card-name">临沭剪纸</div>
+                    <div class="card-tag">市级非遗 · 传统美术</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 热门体验 -->
+        <div class="section">
+            <div class="section-title">热门体验</div>
+            <div class="card-grid">
+                <div class="card" onclick="go('/experience.html')">
+                    <div class="card-icon"><i class="fas fa-book"></i></div>
+                    <div class="card-name">非遗研学</div>
+                    <div class="card-tag">传统文化深度体验</div>
+                </div>
+                <div class="card" onclick="go('/experience.html')">
+                    <div class="card-icon"><i class="fas fa-people-group"></i></div>
+                    <div class="card-name">亲子手作</div>
+                    <div class="card-tag">家庭互动非遗体验</div>
+                </div>
+                <div class="card" onclick="go('/experience.html')">
+                    <div class="card-icon"><i class="fas fa-utensils"></i></div>
+                    <div class="card-name">美食非遗一日游</div>
+                    <div class="card-tag">舌尖上的非遗</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 区块链提示 -->
+        <div class="section" style="padding:0 15px 20px;">
+            <div class="blockchain-tip"><i class="fas fa-link"></i> 区块链分账提示：消费即确权，自动反哺传承人</div>
+        </div>
+
+        <!-- 快捷入口 -->
+        <div class="section">
+            <div class="section-title">快捷入口</div>
+            <div class="quick-entry">
+                <div class="quick-item" onclick="go('/ar.html')"><i class="fas fa-cubes"></i><br>AR 体验</div>
+                <div class="quick-item" onclick="go('/inheritor.html')"><i class="fas fa-palette"></i><br>传承人</div>
+                <div class="quick-item" onclick="go('/news.html')"><i class="fas fa-newspaper"></i><br>非遗资讯</div>
+                <div class="quick-item" onclick="go('/datacenter.html')"><i class="fas fa-chart-bar"></i><br>数据中心</div>
+                <div class="quick-item" onclick="go('/experience.html')"><i class="fas fa-calendar-check"></i><br>一键预约</div>
+                <div class="quick-item" onclick="go('/map.html')"><i class="fas fa-map"></i><br>非遗地图</div>
+                <div class="quick-item" onclick="go('/fund.html')"><i class="fas fa-hand-holding-heart"></i><br>传承基金</div>
+                <div class="quick-item accent" onclick="go('/ai.html')"><i class="fas fa-robot"></i><br>AI 助手</div>
+            </div>
+        </div>
+
+        <!-- 公告 -->
+        <div class="notice-bar">
+            <i class="fas fa-bullhorn"></i> 非遗数字化保护工程·临沭试点正式上线 | AI智能助手已上线，欢迎体验！
+        </div>
+
+    </div><!-- /app-container -->
+
+    <!-- 浮动 AI 按钮 -->
+    <button class="ai-float-btn" onclick="go('/ai.html')"><i class="fas fa-robot"></i></button>
+
+    <!-- 底部导航 -->
+    <div class="tab-bar">
+        <div class="tab-item active" onclick="go('/index.html')">
+            <div class="tab-icon"><i class="fas fa-home"></i></div><div>首页</div>
+        </div>
+        <div class="tab-item" onclick="go('/map.html')">
+            <div class="tab-icon"><i class="fas fa-map"></i></div><div>地图</div>
+        </div>
+        <div class="tab-item" onclick="go('/experience.html')">
+            <div class="tab-icon"><i class="fas fa-calendar-check"></i></div><div>预约</div>
+        </div>
+        <div class="tab-item" onclick="go('/mall.html')">
+            <div class="tab-icon"><i class="fas fa-store"></i></div><div>商城</div>
+        </div>
+        <div class="tab-item" onclick="go('/ai.html')">
+            <div class="tab-icon"><i class="fas fa-robot"></i></div><div>AI 助手</div>
+        </div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>智旅非遗 · 账户设置</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="page-header">
+        <span class="back-btn" onclick="go('/profile.html')">←</span>
+        <h1>账户设置</h1>
+        <span style="width:40px;"></span>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="profile-header" style="margin: 15px; cursor:pointer;" onclick="go('/profile.html')">
+            <div class="profile-avatar"><i class="fas fa-user"></i></div>
+            <div class="profile-info">
+                <div class="profile-name">非遗体验官</div>
+                <div class="profile-level">银牌体验官</div>
+            </div>
+        </div>
+
+        <div class="menu-list" style="margin:0 15px 10px;">
+            <div class="menu-item" onclick="toggleSwitch(this)">
+                <span class="menu-icon"><i class="fas fa-bell"></i></span><span class="menu-text">消息通知</span><div class="settings-switch active"></div>
+            </div>
+            <div class="menu-item" onclick="toggleSwitch(this)">
+                <span class="menu-icon"><i class="fas fa-mobile-screen-button"></i></span><span class="menu-text">推送提醒</span><div class="settings-switch"></div>
+            </div>
+            <div class="menu-item" onclick="toggleSwitch(this)">
+                <span class="menu-icon"><i class="fas fa-moon"></i></span><span class="menu-text">夜间模式</span><div class="settings-switch"></div>
+            </div>
+        </div>
+
+        <div class="menu-list" style="margin:0 15px 10px;">
+            <div class="menu-item"><span class="menu-icon"><i class="fas fa-user"></i></span><span class="menu-text">个人资料</span><span class="menu-value">完善资料</span><span class="menu-arrow">›</span></div>
+            <div class="menu-item"><span class="menu-icon"><i class="fas fa-phone"></i></span><span class="menu-text">绑定手机</span><span class="menu-value">138****8888</span><span class="menu-arrow">›</span></div>
+            <div class="menu-item"><span class="menu-icon"><i class="fas fa-credit-card"></i></span><span class="menu-text">支付设置</span><span class="menu-arrow">›</span></div>
+            <div class="menu-item"><span class="menu-icon"><i class="fas fa-location-dot"></i></span><span class="menu-text">收货地址</span><span class="menu-value">2 个地址</span><span class="menu-arrow">›</span></div>
+        </div>
+
+        <div class="menu-list" style="margin:0 15px 10px;">
+            <div class="menu-item"><span class="menu-icon"><i class="fas fa-chart-bar"></i></span><span class="menu-text">消费记录</span><span class="menu-arrow">›</span></div>
+            <div class="menu-item"><span class="menu-icon"><i class="fas fa-gift"></i></span><span class="menu-text">优惠券</span><span class="menu-value">3 张可用</span><span class="menu-arrow">›</span></div>
+            <div class="menu-item"><span class="menu-icon"><i class="fas fa-scroll"></i></span><span class="menu-text">服务协议</span><span class="menu-arrow">›</span></div>
+            <div class="menu-item"><span class="menu-icon"><i class="fas fa-lock"></i></span><span class="menu-text">隐私政策</span><span class="menu-arrow">›</span></div>
+        </div>
+
+        <div class="menu-list" style="margin:0 15px 10px;">
+            <div class="menu-item"><span class="menu-icon"><i class="fas fa-circle-info"></i></span><span class="menu-text">关于我们</span><span class="menu-value">v1.0.0</span><span class="menu-arrow">›</span></div>
+            <div class="menu-item"><span class="menu-icon"><i class="fas fa-comment-dots"></i></span><span class="menu-text">意见反馈</span><span class="menu-arrow">›</span></div>
+            <div class="menu-item"><span class="menu-icon"><i class="fas fa-screwdriver-wrench"></i></span><span class="menu-text">检查更新</span><span class="menu-value">已是最新版本</span><span class="menu-arrow">›</span></div>
+        </div>
+
+        <button class="btn btn-danger btn-lg" style="width:calc(100% - 40px);margin:20px;padding:14px;" onclick="handleLogout()">退出登录</button>
+    </div>
+
+    <div class="tab-bar">
+        <div class="tab-item" onclick="go('/index.html')"><div class="tab-icon"><i class="fas fa-home"></i></div><div>首页</div></div>
+        <div class="tab-item" onclick="go('/map.html')"><div class="tab-icon"><i class="fas fa-map"></i></div><div>地图</div></div>
+        <div class="tab-item" onclick="go('/experience.html')"><div class="tab-icon"><i class="fas fa-calendar-check"></i></div><div>预约</div></div>
+        <div class="tab-item" onclick="go('/mall.html')"><div class="tab-icon"><i class="fas fa-store"></i></div><div>商城</div></div>
+        <div class="tab-item active" onclick="go('/profile.html')"><div class="tab-icon"><i class="fas fa-user"></i></div><div>我的</div></div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>智旅非遗 · AI 智能助手</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background: linear-gradient(160deg, #1a1a28 0%, #1E1E2E 50%, #1B2A1E 100%); min-height: 100vh; }
+        .page-header {
+            background: rgba(30,30,46,0.95);
+            backdrop-filter: blur(12px);
+            color: white;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .back-btn { color: var(--gold); }
+
+        .ai-hero {
+            text-align: center;
+            padding: 25px 20px;
+            position: relative;
+        }
+        .ai-hero-icon { font-size: 52px; margin-bottom: 12px; }
+        .ai-hero-title { font-size: 22px; color: white; font-weight: 700; }
+        .ai-hero-subtitle { font-size: 14px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+        .ai-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            padding: 0 15px;
+            margin-bottom: 18px;
+        }
+        .ai-action {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+        .ai-action:hover { background: rgba(27,107,74,0.2); border-color: rgba(27,107,74,0.3); }
+        .ai-action-icon { font-size: 28px; margin-bottom: 6px; }
+        .ai-action-name { font-size: 14px; color: white; font-weight: 600; }
+        .ai-action-desc { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: 2px; }
+
+        .chat-area {
+            margin: 0 15px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .chat-top {
+            background: rgba(27,107,74,0.18);
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .chat-dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; animation: blink 1.5s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .chat-name { color: white; font-size: 14px; font-weight: 500; }
+        .chat-mode { color: var(--gold); font-size: 12px; margin-left: auto; }
+
+        .chat-msg-area { height: 340px; overflow-y: auto; padding: 15px; background: rgba(0,0,0,0.2); }
+        .msg { margin-bottom: 14px; display: flex; flex-direction: column; }
+        .msg.user { align-items: flex-end; }
+        .msg.ai { align-items: flex-start; }
+        .msg-bubble { max-width: 82%; padding: 10px 15px; border-radius: 18px; font-size: 14px; line-height: 1.5; }
+        .msg.user .msg-bubble { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: white; border-bottom-right-radius: 6px; }
+        .msg.ai .msg-bubble { background: rgba(255,255,255,0.08); color: white; border-bottom-left-radius: 6px; }
+        .msg-tag { font-size: 10px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+        .msg-tag.local { color: var(--success); }
+        .msg-tag.cloud { color: var(--gold); }
+
+        .quick-qs { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 15px; background: rgba(0,0,0,0.15); border-top: 1px solid rgba(255,255,255,0.04); }
+        .quick-q { background: rgba(27,107,74,0.18); border: 1px solid rgba(27,107,74,0.25); color: rgba(255,255,255,0.8); padding: 5px 12px; border-radius: 15px; font-size: 12px; cursor: pointer; transition: all 0.2s; }
+        .quick-q:hover { background: rgba(27,107,74,0.35); color: white; }
+
+        .chat-input-row { display: flex; gap: 8px; padding: 12px; background: rgba(0,0,0,0.25); border-top: 1px solid rgba(255,255,255,0.06); }
+        .voice-btn { width: 42px; height: 42px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 50%; color: white; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .voice-btn.recording { background: var(--danger); border-color: var(--danger); animation: pulse-rec 1s infinite; }
+        @keyframes pulse-rec { 0%, 100% { box-shadow: 0 0 0 0 rgba(217,64,64,0.4); } 50% { box-shadow: 0 0 0 8px rgba(217,64,64,0); } }
+        .send-btn { width: 42px; height: 42px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); border: none; border-radius: 50%; color: white; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+        .typing-dots { display: none; align-items: center; gap: 4px; padding: 10px 15px; background: rgba(255,255,255,0.08); border-radius: 18px; border-bottom-left-radius: 6px; }
+        .typing-dots.show { display: inline-flex; }
+        .typing-dots span { width: 7px; height: 7px; background: rgba(255,255,255,0.4); border-radius: 50%; animation: typing 1.2s infinite; }
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    </style>
+</head>
+<body>
+    <div class="page-header page-header-dark">
+        <span class="back-btn" onclick="go('/index.html')">←</span>
+        <h1>AI 智能助手</h1>
+        <span style="width:40px;"></span>
+    </div>
+
+    <div class="content-wrapper-padded" style="padding-bottom:100px;">
+        <div class="ai-hero">
+            <div class="ai-hero-icon"><i class="fas fa-robot"></i></div>
+            <div class="ai-hero-title">智旅非遗 AI 助手</div>
+            <div class="ai-hero-subtitle">本地知识库 + 云端 AI 双引擎驱动</div>
+        </div>
+
+        <div class="ai-actions">
+            <div class="ai-action" onclick="askQuestion('介绍一下临沭柳编')">
+                <div class="ai-action-icon"><i class="fas fa-leaf"></i></div><div class="ai-action-name">非遗知识</div><div class="ai-action-desc">柳编、虎头帽等</div>
+            </div>
+            <div class="ai-action" onclick="askQuestion('推荐一个适合亲子的体验项目')">
+                <div class="ai-action-icon"><i class="fas fa-bullseye"></i></div><div class="ai-action-name">智能推荐</div><div class="ai-action-desc">个性化体验推荐</div>
+            </div>
+            <div class="ai-action" onclick="askQuestion('如何预约非遗体验')">
+                <div class="ai-action-icon"><i class="fas fa-calendar-check"></i></div><div class="ai-action-name">预约指南</div><div class="ai-action-desc">一键预约体验</div>
+            </div>
+            <div class="ai-action" onclick="askQuestion('区块链分账是怎么运作的')">
+                <div class="ai-action-icon"><i class="fas fa-link"></i></div><div class="ai-action-name">区块链溯源</div><div class="ai-action-desc">消费透明可追溯</div>
+            </div>
+        </div>
+
+        <div class="chat-area">
+            <div class="chat-top">
+                <div class="chat-dot"></div><span class="chat-name">AI 对话中</span><span class="chat-mode" id="speedBadge">本地优先</span>
+            </div>
+            <div class="chat-msg-area" id="chatMessages">
+                <div class="msg ai">
+                    <div class="msg-bubble">您好！我是智旅非遗 AI 助手，可以为您解答非遗相关问题、推荐体验项目、讲解技艺知识。有什么可以帮您的吗？</div>
+                    <div class="msg-tag local">本地知识库</div>
+                </div>
+            </div>
+            <div class="quick-qs">
+                <span class="quick-q" onclick="askQuestion('临沭有哪些非遗项目')">临沭非遗</span>
+                <span class="quick-q" onclick="askQuestion('柳编的主要技法')">柳编技法</span>
+                <span class="quick-q" onclick="askQuestion('虎头帽的寓意')">虎头帽寓意</span>
+                <span class="quick-q" onclick="askQuestion('传承基金有什么作用')">传承基金</span>
+            </div>
+            <div class="chat-input-row">
+                <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()"><i class="fas fa-microphone"></i></button>
+                <input type="text" class="chat-input" id="chatInput" placeholder="输入您的问题..." onkeypress="if(event.key==='Enter')sendMessage()" style="flex:1;">
+                <button class="send-btn" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-bar tab-bar-dark">
+        <div class="tab-item" onclick="go('/index.html')"><div class="tab-icon"><i class="fas fa-home"></i></div><div>首页</div></div>
+        <div class="tab-item" onclick="go('/map.html')"><div class="tab-icon"><i class="fas fa-map"></i></div><div>地图</div></div>
+        <div class="tab-item" onclick="go('/experience.html')"><div class="tab-icon"><i class="fas fa-calendar-check"></i></div><div>预约</div></div>
+        <div class="tab-item" onclick="go('/mall.html')"><div class="tab-icon"><i class="fas fa-store"></i></div><div>商城</div></div>
+        <div class="tab-item active" onclick="go('/ai.html')"><div class="tab-icon"><i class="fas fa-robot"></i></div><div>AI 助手</div></div>
+    </div>
+
+    <script>
+        var chatMessages = document.getElementById('chatMessages');
+        var chatInput = document.getElementById('chatInput');
+        var speedBadge = document.getElementById('speedBadge');
+
+        function addMessage(text, isUser, source) {
+            var div = document.createElement('div');
+            div.className = 'msg ' + (isUser ? 'user' : 'ai');
+            div.innerHTML = '<div class="msg-bubble">' + text + '</div>' +
+                (isUser ? '' : '<div class="msg-tag ' + (source === 'local_db' ? 'local' : 'cloud') + '">' + (source === 'local_db' ? '本地知识库 · 即时响应' : '云端 AI') + '</div>');
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTyping() {
+            var div = document.createElement('div');
+            div.className = 'msg ai';
+            div.id = 'typing';
+            div.innerHTML = '<div class="typing-dots show"><span></span><span></span><span></span></div>';
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function hideTyping() { var e = document.getElementById('typing'); if (e) e.remove(); }
+
+        async function sendMessage() {
+            var msg = chatInput.value.trim();
+            if (!msg) return;
+            addMessage(msg, true);
+            chatInput.value = '';
+            showTyping();
+            try {
+                var res = await fetch('/api/ai/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: msg })
+                });
+                var data = await res.json();
+                hideTyping();
+                if (data.code === 0) {
+                    addMessage(data.data.reply, false, data.data.source);
+                    speedBadge.textContent = data.data.speed === 'instant' ? '本地优先' : '云端 AI';
+                } else {
+                    addMessage('抱歉，我暂时无法回答这个问题。', false, 'cloud');
+                }
+            } catch (e) {
+                hideTyping();
+                addMessage('网络错误，请稍后重试。', false, 'cloud');
+            }
+        }
+
+        function askQuestion(q) { chatInput.value = q; sendMessage(); }
+    </script>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

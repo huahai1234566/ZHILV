@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>智旅非遗 · 体验预约</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="page-header">
+        <span class="back-btn" onclick="go('/index.html')">←</span>
+        <h1>体验预约</h1>
+        <span style="width:40px;"></span>
+    </div>
+
+    <div class="content-wrapper-padded">
+        <div class="filter-tabs">
+            <div class="filter-tab active" onclick="loadExperiences('all', this)">全部</div>
+            <div class="filter-tab" onclick="loadExperiences('研学', this)">研学</div>
+            <div class="filter-tab" onclick="loadExperiences('亲子', this)">亲子</div>
+            <div class="filter-tab" onclick="loadExperiences('手作', this)">手作</div>
+        </div>
+
+        <div id="expList">
+            <div class="loading">加载中...</div>
+        </div>
+
+        <div class="blockchain-tip" style="margin-top:16px;">
+            <i class="fas fa-pen-to-square"></i> 预约成功即生成区块链订单，消费自动分账
+        </div>
+    </div>
+
+    <div class="tab-bar">
+        <div class="tab-item" onclick="go('/index.html')"><div class="tab-icon"><i class="fas fa-home"></i></div><div>首页</div></div>
+        <div class="tab-item" onclick="go('/map.html')"><div class="tab-icon"><i class="fas fa-map"></i></div><div>地图</div></div>
+        <div class="tab-item active" onclick="go('/experience.html')"><div class="tab-icon"><i class="fas fa-calendar-check"></i></div><div>预约</div></div>
+        <div class="tab-item" onclick="go('/mall.html')"><div class="tab-icon"><i class="fas fa-store"></i></div><div>商城</div></div>
+        <div class="tab-item" onclick="go('/profile.html')"><div class="tab-icon"><i class="fas fa-user"></i></div><div>我的</div></div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+    <script>
+        async function loadExperiences(type, el) {
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            if (el) el.classList.add('active');
+            else document.querySelector('.filter-tab').classList.add('active');
+
+            document.getElementById('expList').innerHTML = '<div class="loading">加载中...</div>';
+
+            try {
+                const res = await fetch('/api/experiences');
+                const data = await res.json();
+                if (data.code !== 0 || data.data.length === 0) {
+                    document.getElementById('expList').innerHTML = '<div class="empty-state"><div class="empty-icon"><i class="fas fa-ticket"></i></div><div class="empty-text">暂无体验项目</div></div>';
+                    return;
+                }
+                let experiences = type === 'all' ? data.data : data.data.filter(e => e.type === type);
+                if (experiences.length === 0) {
+                    document.getElementById('expList').innerHTML = '<div class="empty-state"><div class="empty-icon"><i class="fas fa-ticket"></i></div><div class="empty-text">暂无' + type + '类体验项目</div></div>';
+                    return;
+                }
+                renderExperiences(experiences);
+            } catch (e) {
+                document.getElementById('expList').innerHTML = '<div class="empty-state"><div class="empty-icon"><i class="fas fa-circle-exclamation"></i></div><div class="empty-text">加载失败，请稍后重试</div></div>';
+            }
+        }
+
+        function renderExperiences(experiences) {
+            let html = '';
+            experiences.forEach(exp => {
+                html +=
+                    '<div class="exp-card">' +
+                    '<div class="exp-header">' +
+                    '<div class="exp-info"><div class="exp-name">' + exp.name + '</div><div class="exp-project">' + (exp.project_name || '非遗体验') + '</div></div>' +
+                    '<div style="text-align:right;"><div class="exp-price-num">¥' + exp.price + '</div><div class="exp-price-unit">/' + (exp.type === '亲子' ? '组' : '人') + '</div></div>' +
+                    '</div>' +
+                    '<div class="exp-desc">' + exp.description + '</div>' +
+                    '<div class="exp-tags"><span class="exp-tag">' + exp.type + '</span><span class="exp-tag">' + exp.duration + '</span><span class="exp-tag">限 ' + exp.max_people + ' 人</span></div>' +
+                    '<div class="exp-footer"><div class="exp-address"><i class="fas fa-location-dot"></i> ' + exp.address + '</div><button class="exp-book-btn" onclick="bookExperience(' + exp.id + ', \'' + exp.name + '\')">立即预约</button></div>' +
+                    '</div>';
+            });
+            document.getElementById('expList').innerHTML = html;
+        }
+
+        loadExperiences('all');
+    </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>智旅非遗 · 我的订单</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="page-header">
+        <span class="back-btn" onclick="go('/profile.html')">←</span>
+        <h1>我的订单</h1>
+        <span style="width:40px;"></span>
+    </div>
+
+    <div class="content-wrapper-padded">
+        <div class="filter-tabs">
+            <div class="filter-tab active" onclick="loadOrders('all', this)">全部</div>
+            <div class="filter-tab" onclick="loadOrders('experience', this)">体验预约</div>
+            <div class="filter-tab" onclick="loadOrders('mall', this)">文创购买</div>
+            <div class="filter-tab" onclick="loadOrders('service', this)">服务订单</div>
+        </div>
+
+        <div id="orderList">
+            <div class="loading">加载中...</div>
+        </div>
+    </div>
+
+    <div class="tab-bar">
+        <div class="tab-item" onclick="go('/index.html')"><div class="tab-icon"><i class="fas fa-home"></i></div><div>首页</div></div>
+        <div class="tab-item" onclick="go('/map.html')"><div class="tab-icon"><i class="fas fa-map"></i></div><div>地图</div></div>
+        <div class="tab-item" onclick="go('/experience.html')"><div class="tab-icon"><i class="fas fa-calendar-check"></i></div><div>预约</div></div>
+        <div class="tab-item" onclick="go('/mall.html')"><div class="tab-icon"><i class="fas fa-store"></i></div><div>商城</div></div>
+        <div class="tab-item active" onclick="go('/profile.html')"><div class="tab-icon"><i class="fas fa-user"></i></div><div>我的</div></div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+    <script>
+        async function loadOrders(type, el) {
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            if (el) el.classList.add('active');
+            else document.querySelector('.filter-tab').classList.add('active');
+            document.getElementById('orderList').innerHTML = '<div class="loading">加载中...</div>';
+
+            try {
+                var res = await fetch('/api/orders?type=' + type);
+                var data = await res.json();
+                if (data.code !== 0 || data.data.length === 0) {
+                    document.getElementById('orderList').innerHTML = '<div class="empty-state"><div class="empty-icon"><i class="fas fa-box"></i></div><div class="empty-text">暂无相关订单</div></div>';
+                    return;
+                }
+                renderOrders(data.data);
+            } catch (e) {
+                document.getElementById('orderList').innerHTML = '<div class="empty-state"><div class="empty-icon"><i class="fas fa-circle-exclamation"></i></div><div class="empty-text">加载失败</div></div>';
+            }
+        }
+
+        function renderOrders(orders) {
+            var html = '';
+            var statusMap = { done: ['done', '已完成'], pending: ['pending', '待付款'], paid: ['paid', '待发货'], cancelled: ['cancelled', '已取消'] };
+            orders.forEach(function(o) {
+                var s = statusMap[o.status] || ['', o.status];
+                var btns = '';
+                if (o.status === 'done') btns = '<button class="order-btn" onclick="act(\'' + o.order_no + '\',\'评价\')">评价</button><button class="order-btn primary" onclick="act(\'' + o.order_no + '\',\'再次购买\')">再次购买</button>';
+                else if (o.status === 'pending') btns = '<button class="order-btn danger" onclick="cancelOrder(\'' + o.order_no + '\')">取消</button><button class="order-btn primary" onclick="payOrder(\'' + o.order_no + '\')">立即支付</button>';
+                else if (o.status === 'paid') btns = '<button class="order-btn" onclick="act(\'' + o.order_no + '\',\'催发货\')">催发货</button>';
+                else if (o.status === 'cancelled') btns = '<button class="order-btn primary" onclick="act(\'' + o.order_no + '\',\'重新购买\')">重新购买</button>';
+
+                html +=
+                    '<div class="order-card">' +
+                    '<div class="order-header"><span class="order-no">订单号：' + o.order_no + '</span><span class="order-status ' + s[0] + '">' + s[1] + '</span></div>' +
+                    '<div class="order-body"><div class="order-icon">' + (o.icon || '<i class="fas fa-box"></i>') + '</div><div class="order-info"><div class="order-name">' + o.name + '</div><div class="order-desc">' + (o.description || '') + '</div></div><div class="order-price">¥' + o.price + '</div></div>' +
+                    '<div class="order-footer">' + btns + '</div></div>';
+            });
+            document.getElementById('orderList').innerHTML = html;
+        }
+
+        async function payOrder(no) {
+            try { var res = await fetch('/api/orders/' + no + '/pay', { method: 'POST' }); var data = await res.json(); if (data.code === 0) { alert('支付成功！'); loadOrders('all'); } else alert('支付失败'); }
+            catch (e) { alert('支付失败'); }
+        }
+        async function cancelOrder(no) {
+            if (!confirm('确定要取消订单吗？')) return;
+            try { var res = await fetch('/api/orders/' + no + '/cancel', { method: 'POST' }); var data = await res.json(); if (data.code === 0) { alert('订单已取消'); loadOrders('all'); } else alert('取消失败'); }
+            catch (e) { alert('取消失败'); }
+        }
+        function act(no, action) { alert('订单 ' + no + '：' + action); }
+
+        loadOrders('all');
+    </script>
+</body>
+</html>

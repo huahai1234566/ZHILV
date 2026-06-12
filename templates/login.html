@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>智旅非遗 · 登录</title>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1B6B4A;
+            --primary-light: #2E8B5E;
+            --bg: #FBF7F0;
+            --text: #2C2416;
+            --text-secondary: #7B6F63;
+            --text-light: #A89880;
+            --border: #E8E0D5;
+            --gold: #D4943A;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px 20px;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .brand-icon {
+            font-size: 60px;
+            margin-bottom: 16px;
+        }
+        .brand-name {
+            color: var(--primary);
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+        .brand-desc {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .login-form {
+            max-width: 400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--text);
+            font-weight: 500;
+        }
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.2s;
+            background: #fff;
+            color: var(--text);
+        }
+        .form-input:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(27,107,74,0.08);
+        }
+        .form-input::placeholder {
+            color: var(--text-light);
+        }
+        .input-row {
+            display: flex;
+            gap: 10px;
+        }
+        .input-row .form-input {
+            flex: 1;
+        }
+        .code-btn {
+            padding: 0 14px;
+            background: #fff;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 13px;
+            cursor: pointer;
+            white-space: nowrap;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+        .code-btn:hover {
+            border-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 10px rgba(27,107,74,0.25);
+        }
+        .login-btn:hover {
+            box-shadow: 0 4px 16px rgba(27,107,74,0.35);
+        }
+        .login-btn:active {
+            transform: scale(0.98);
+        }
+
+        .agreement {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        .agreement a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .other-login {
+            text-align: center;
+            margin-top: 36px;
+        }
+        .other-login p {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 16px;
+        }
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+        .social-icon {
+            width: 48px;
+            height: 48px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+        .social-icon:hover {
+            border-color: var(--primary-light);
+            box-shadow: 0 2px 8px rgba(27,107,74,0.1);
+        }
+
+        .guest-link {
+            text-align: center;
+            margin-top: 24px;
+        }
+        .guest-link a {
+            font-size: 13px;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .guest-link a:hover {
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="brand">
+        <div class="brand-icon"><i class="fas fa-palette"></i></div>
+        <h1 class="brand-name">智旅非遗</h1>
+        <p class="brand-desc">临沭非遗文化体验平台</p>
+    </div>
+
+    <div class="login-form">
+        <form id="loginForm" onsubmit="return false;">
+            <div class="form-group">
+                <label class="form-label" for="phone">手机号</label>
+                <input type="tel" id="phone" class="form-input" placeholder="请输入手机号" maxlength="11">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="code">验证码</label>
+                <div class="input-row">
+                    <input type="text" id="code" class="form-input" placeholder="请输入验证码" maxlength="6">
+                    <button type="button" id="sendCodeBtn" class="code-btn" onclick="sendCode()">获取验证码</button>
+                </div>
+            </div>
+
+            <button type="button" class="login-btn" onclick="handleLogin()">登录</button>
+        </form>
+
+        <div class="agreement">
+            <p>登录即表示同意 <a href="#">用户协议</a> 和 <a href="#">隐私政策</a></p>
+        </div>
+
+        <div class="other-login">
+            <p>其他登录方式</p>
+            <div class="social-icons">
+                <div class="social-icon"><i class="fab fa-weixin"></i></div>
+                <div class="social-icon"><i class="fab fa-qq"></i></div>
+                <div class="social-icon"><i class="fab fa-weibo"></i></div>
+            </div>
+        </div>
+
+        <div class="guest-link">
+            <a href="#" onclick="go('/index.html'); return false;">游客模式浏览 ›</a>
+        </div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

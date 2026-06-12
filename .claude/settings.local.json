@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"from app import app; print\\('App imports OK'\\); print\\('Routes:'\\); [print\\(f'  {rule.rule} -> {rule.endpoint}'\\) for rule in app.url_map.iter_rules\\(\\) if not rule.rule.startswith\\('/static'\\)]\")",
+      "Bash(python app.py)",
+      "Bash(curl -s http://127.0.0.1:5001/)",
+      "Bash(curl -s http://127.0.0.1:5001/api/projects)",
+      "Bash(curl -s http://127.0.0.1:5001/api/products)",
+      "Bash(curl -s http://127.0.0.1:5001/api/stats)",
+      "Bash(curl -s http://127.0.0.1:5001/index.html)",
+      "Bash(curl -s http://127.0.0.1:5001/ai.html)",
+      "Bash(curl -s http://127.0.0.1:5001/mall.html)",
+      "Bash(curl -s http://127.0.0.1:5001/fund.html)",
+      "Bash(curl -s http://127.0.0.1:5001/inheritor.html)",
+      "Bash(curl -s http://127.0.0.1:5001/favorites.html)",
+      "Bash(curl -s http://127.0.0.1:5001/certificates.html)",
+      "Bash(curl -s http://127.0.0.1:5001/workshop.html)",
+      "Bash(curl -s http://127.0.0.1:5001/news.html)",
+      "Bash(curl -s http://127.0.0.1:5001/master.html)",
+      "Bash(pkill -9 -f \"python app.py\")",
+      "Bash(pkill -9 -f \"python\")",
+      "Bash(pkill -9 -f python)",
+      "Bash(rm -rf \"D:\\\\桌面\\\\HTML CSS\\\\zhilvfeiyi\\\\__pycache__\")",
+      "Bash(python -c ' *)",
+      "Bash(curl -s -H \"Cache-Control: no-cache\" http://127.0.0.1:5001/index.html)",
+      "Bash(netstat -ano)",
+      "Bash(findstr 5001)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:5001/index.html)",
+      "WebSearch"
+    ]
+  }
+}

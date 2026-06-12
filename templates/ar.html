@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>智旅非遗 · AR 实景体验</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .ar-hero {
+            background: linear-gradient(160deg, #1a1a28 0%, #1E1E2E 50%, #1B2A1E 100%);
+            padding: 35px 20px;
+            border-radius: 16px;
+            margin: 15px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .ar-hero::before { content: ''; position: absolute; top: -40%; left: -30%; width: 260px; height: 260px; background: radial-gradient(circle, rgba(27,107,74,0.25) 0%, transparent 70%); border-radius: 50%; }
+        .ar-icon { font-size: 56px; margin-bottom: 12px; position: relative; z-index: 1; }
+        .ar-title { font-size: 22px; font-weight: 700; position: relative; z-index: 1; margin-bottom: 6px; }
+        .ar-subtitle { font-size: 14px; opacity: 0.7; position: relative; z-index: 1; }
+
+        .ar-features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 15px; margin-bottom: 15px; }
+        .ar-feature { background: #fff; border-radius: 12px; padding: 18px; text-align: center; border: 1px solid var(--border-light); box-shadow: var(--shadow); }
+
+        .ar-camera { margin: 0 15px; height: 280px; background: #000; border-radius: 16px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+        .ar-camera .camera-placeholder { font-size: 50px; opacity: 0.2; }
+        .ar-scan-frame { position: absolute; width: 180px; height: 180px; border: 3px dashed rgba(27,107,74,0.7); border-radius: 14px; }
+        .ar-scan-line { position: absolute; top: 0; left: 10%; right: 10%; height: 2px; background: linear-gradient(90deg, transparent, var(--primary-light), transparent); animation: scanLine 2s linear infinite; }
+        @keyframes scanLine { 0% { top: 10%; } 100% { top: 85%; } }
+
+        .ar-actions { display: flex; gap: 10px; padding: 0 15px; margin: 15px 0; }
+        .ar-tips { background: #fff; margin: 0 15px; border-radius: 12px; padding: 18px; border: 1px solid var(--border-light); }
+        .tip-row { display: flex; gap: 10px; margin-bottom: 10px; }
+        .tip-num { width: 24px; height: 24px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+    </style>
+</head>
+<body>
+    <div class="page-header">
+        <span class="back-btn" onclick="go('/index.html')">←</span>
+        <h1>AR 实景体验</h1>
+        <span style="width:40px;"></span>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="ar-hero">
+            <div class="ar-icon"><i class="fas fa-cubes"></i></div>
+            <div class="ar-title">AR 实景融合</div>
+            <div class="ar-subtitle">非遗沉浸式交互体验</div>
+        </div>
+
+        <div class="ar-features-grid">
+            <div class="ar-feature"><div style="font-size:28px;"><i class="fas fa-bullseye"></i></div><div style="font-size:14px;font-weight:600;margin-top:6px;">实景叠加</div><div style="font-size:11px;color:var(--text-secondary);">3D 非遗模型虚实结合</div></div>
+            <div class="ar-feature"><div style="font-size:28px;"><i class="fas fa-mobile-screen"></i></div><div style="font-size:14px;font-weight:600;margin-top:6px;">扫码解锁</div><div style="font-size:11px;color:var(--text-secondary);">扫描实物获取数字内容</div></div>
+            <div class="ar-feature"><div style="font-size:28px;"><i class="fas fa-wand-magic-sparkles"></i></div><div style="font-size:14px;font-weight:600;margin-top:6px;">专属特效</div><div style="font-size:11px;color:var(--text-secondary);">临沭非遗 AR 特效</div></div>
+            <div class="ar-feature"><div style="font-size:28px;"><i class="fas fa-palette"></i></div><div style="font-size:14px;font-weight:600;margin-top:6px;">沉浸体验</div><div style="font-size:11px;color:var(--text-secondary);">开启非遗之旅</div></div>
+        </div>
+
+        <div class="ar-camera">
+            <div class="camera-placeholder"><i class="fas fa-camera"></i></div>
+            <div class="ar-scan-frame"></div>
+            <div class="ar-scan-line"></div>
+            <div style="position:absolute;bottom:15px;color:rgba(255,255,255,0.6);font-size:13px;">将相机对准非遗实物或场景</div>
+        </div>
+
+        <div class="ar-actions">
+            <button class="btn btn-secondary" style="flex:1;padding:13px;" onclick="chooseMarker()"><i class="fas fa-folder"></i> 选择标记物</button>
+            <button class="btn btn-primary" style="flex:1;padding:13px;" onclick="startAR()"><i class="fas fa-cubes"></i> 开始 AR 体验</button>
+        </div>
+
+        <div class="ar-tips">
+            <div style="font-size:16px;font-weight:700;margin-bottom:12px;"><i class="fas fa-book-open"></i> 使用说明</div>
+            <div class="tip-row"><div class="tip-num">1</div><div style="font-size:13px;color:var(--text-secondary);">确保设备支持 AR 功能，开启相机权限</div></div>
+            <div class="tip-row"><div class="tip-num">2</div><div style="font-size:13px;color:var(--text-secondary);">将相机对准非遗实物、图片或特定标识</div></div>
+            <div class="tip-row"><div class="tip-num">3</div><div style="font-size:13px;color:var(--text-secondary);">等待识别成功后，即可查看 AR 内容</div></div>
+            <div class="tip-row"><div class="tip-num">4</div><div style="font-size:13px;color:var(--text-secondary);">支持手势操作：缩放、旋转查看 3D 模型</div></div>
+        </div>
+    </div>
+
+    <div class="tab-bar">
+        <div class="tab-item" onclick="go('/index.html')"><div class="tab-icon"><i class="fas fa-home"></i></div><div>首页</div></div>
+        <div class="tab-item" onclick="go('/map.html')"><div class="tab-icon"><i class="fas fa-map"></i></div><div>地图</div></div>
+        <div class="tab-item" onclick="go('/experience.html')"><div class="tab-icon"><i class="fas fa-calendar-check"></i></div><div>预约</div></div>
+        <div class="tab-item" onclick="go('/mall.html')"><div class="tab-icon"><i class="fas fa-store"></i></div><div>商城</div></div>
+        <div class="tab-item active"><div class="tab-icon"><i class="fas fa-cubes"></i></div><div>AR 体验</div></div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>智旅非遗 · 文创商城</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="page-header">
+        <span class="back-btn" onclick="go('/index.html')">←</span>
+        <h1>文创商城</h1>
+        <span style="width:40px;"></span>
+    </div>
+
+    <div class="content-wrapper-padded">
+        <div class="search-bar">
+            <input type="text" class="search-input" placeholder="搜索非遗文创..." onkeypress="handleSearch(event)">
+            <button class="search-btn" onclick="handleSearch()"><i class="fas fa-magnifying-glass"></i></button>
+        </div>
+
+        <div class="filter-tabs">
+            <div class="filter-tab active" onclick="loadProducts('all', this)">全部</div>
+            <div class="filter-tab" onclick="loadProducts('家居', this)">家居</div>
+            <div class="filter-tab" onclick="loadProducts('服饰', this)">服饰</div>
+            <div class="filter-tab" onclick="loadProducts('艺术', this)">艺术品</div>
+            <div class="filter-tab" onclick="loadProducts('文创', this)">文创</div>
+        </div>
+
+        <div class="product-grid" id="productList">
+            <div class="loading">加载中...</div>
+        </div>
+
+        <div class="trust-badge">
+            <div class="trust-icon"><i class="fas fa-link"></i></div>
+            <div>
+                <div class="trust-title">区块链溯源保真</div>
+                <div class="trust-desc">数字指纹确权，60% 收益归传承人</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-bar">
+        <div class="tab-item" onclick="go('/index.html')"><div class="tab-icon"><i class="fas fa-home"></i></div><div>首页</div></div>
+        <div class="tab-item" onclick="go('/map.html')"><div class="tab-icon"><i class="fas fa-map"></i></div><div>地图</div></div>
+        <div class="tab-item" onclick="go('/experience.html')"><div class="tab-icon"><i class="fas fa-calendar-check"></i></div><div>预约</div></div>
+        <div class="tab-item active" onclick="go('/mall.html')"><div class="tab-icon"><i class="fas fa-store"></i></div><div>商城</div></div>
+        <div class="tab-item" onclick="go('/profile.html')"><div class="tab-icon"><i class="fas fa-user"></i></div><div>我的</div></div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+    <script>
+        async function loadProducts(category, el) {
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            if (el) el.classList.add('active');
+            else document.querySelector('.filter-tab').classList.add('active');
+
+            document.getElementById('productList').innerHTML = '<div class="loading">加载中...</div>';
+
+            try {
+                const res = await fetch('/api/products');
+                const data = await res.json();
+                if (data.code !== 0 || data.data.length === 0) {
+                    document.getElementById('productList').innerHTML = '<div class="empty-state"><div class="empty-icon"><i class="fas fa-store"></i></div><div class="empty-text">暂无商品</div></div>';
+                    return;
+                }
+                let products = category === 'all' ? data.data : data.data.filter(p => p.category === category);
+                if (products.length === 0) {
+                    document.getElementById('productList').innerHTML = '<div class="empty-state"><div class="empty-icon"><i class="fas fa-store"></i></div><div class="empty-text">暂无' + category + '类商品</div></div>';
+                    return;
+                }
+                renderProducts(products);
+            } catch (e) {
+                document.getElementById('productList').innerHTML = '<div class="empty-state"><div class="empty-icon"><i class="fas fa-circle-exclamation"></i></div><div class="empty-text">加载失败，请稍后重试</div></div>';
+            }
+        }
+
+        function renderProducts(products) {
+            let html = '';
+            products.forEach(p => {
+                html +=
+                    '<div class="product-card">' +
+                    '<div class="product-image">' + (p.image || '<i class="fas fa-gift"></i>') + '</div>' +
+                    '<div class="product-info">' +
+                    '<div class="product-name">' + p.name + '</div>' +
+                    '<div class="product-desc">' + (p.description || '') + '</div>' +
+                    '<div class="product-footer">' +
+                    '<div><span class="product-price">¥' + p.price + '</span><span class="product-stock"> 库存 ' + p.stock + '</span></div>' +
+                    '<button class="product-add-btn" onclick="addToCart(' + p.id + ', \'' + p.name + '\')">+</button>' +
+                    '</div></div></div>';
+            });
+            document.getElementById('productList').innerHTML = html;
+        }
+
+        loadProducts('all');
+    </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>智能家居机器人流程图</title>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 整体样式：黑框白底、居中、美观 */
+        .flow-box {
+            width: 420px;
+            padding: 18px;
+            margin: 20px auto;
+            border: 2px solid #000000;
+            background-color: #ffffff;
+            border-radius: 4px;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        .flow-title {
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        .flow-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 8px 0;
+            font-size: 15px;
+        }
+        .arrow {
+            margin: 0 10px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .box {
+            border: 1px solid #000;
+            padding: 6px 12px;
+            min-width: 120px;
+            text-align: center;
+            background: #fff;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 第一个流程图：散落物识别 -->
+<div class="flow-box">
+    <div class="flow-title">家居散落物识别流程</div>
+    <div class="flow-item">
+        <div class="box">家居环境图像</div>
+        <div class="arrow">→</div>
+        <div class="box">视觉传感器</div>
+        <div class="arrow">→</div>
+        <div class="box">图像处理算法</div>
+        <div class="arrow">→</div>
+        <div class="box">确定散落物位置与形态</div>
+    </div>
+</div>
+
+<!-- 第二个流程图：视觉识别系统 -->
+<div class="flow-box">
+    <div class="flow-title">视觉识别系统架构</div>
+    <div class="flow-item">
+        <div class="box">家居环境图像</div>
+        <div class="arrow">→</div>
+        <div class="box">视觉传感器</div>
+    </div>
+    <div class="flow-item" style="margin-left: 120px;">
+        <div class="box">YOLOv5算法</div>
+        <div class="arrow">↓</div>
+    </div>
+    <div class="flow-item" style="margin-left: 120px;">
+        <div class="box">OpenCV</div>
+        <div class="arrow">↓</div>
+    </div>
+    <div class="flow-item">
+        <div class="box">STM32微处理器</div>
+    </div>
+</div>
+
+</body>
+</html>

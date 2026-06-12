@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智旅非遗 · 非遗地图</title>
+    <script type="text/javascript" src="https://api.map.baidu.com/api?v=1.0&type=webgl&ak=V3A7cb4IQ0MmAnExpw8R5JeEQ72oc7h3"></script>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1B6B4A;
+            --primary-light: #2E8B5E;
+            --primary-dark: #144D35;
+            --gold: #D4943A;
+            --bg: #FBF7F0;
+            --text: #2C2416;
+            --text-secondary: #7B6F63;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+        body { background: var(--bg); padding: 0; }
+
+        .top-nav {
+            background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 14px 0;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            font-size: 15px;
+            flex-wrap: wrap;
+        }
+        .top-nav span { cursor: pointer; padding: 4px 10px; border-radius: 6px; transition: background 0.2s; }
+        .top-nav span:hover { background: rgba(255,255,255,0.1); }
+        .top-nav span.active { background: rgba(255,255,255,0.2); font-weight: 700; }
+
+        .container { max-width: 1400px; margin: 20px auto; display: flex; flex-direction: column; gap: 20px; padding: 0 20px; }
+        .header { background: #fff; padding: 20px; border-radius: 12px; text-align: center; box-shadow: 0 2px 12px rgba(44,36,22,0.06); }
+        .header h1 { font-size: 26px; color: var(--text); margin-bottom: 6px; letter-spacing: 2px; }
+        .header p { color: var(--text-secondary); font-size: 14px; }
+
+        .main { display: flex; gap: 20px; }
+        #map { flex: 1; height: 700px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .panel { width: 360px; background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 12px rgba(44,36,22,0.06); }
+        .panel h3 { font-size: 18px; margin-bottom: 18px; color: var(--text); padding-bottom: 12px; border-bottom: 2px solid #EDE8E0; display: flex; align-items: center; gap: 8px; }
+
+        .route { padding: 14px 16px; background: #FAF7F2; border-radius: 10px; margin-bottom: 10px; cursor: pointer; border-left: 4px solid #E8E0D5; transition: all 0.3s; }
+        .route:hover { background: #F0EBE0; }
+        .route.active { background: #EDF5F0; border-left-color: var(--primary); }
+        .route h4 { font-size: 15px; margin-bottom: 6px; color: var(--text); }
+        .route .desc { font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; }
+        .route .info { display: flex; gap: 15px; font-size: 12px; color: var(--text-secondary); flex-wrap: wrap; }
+        .route .info i { color: var(--primary); margin-right: 3px; }
+
+        @media (max-width: 900px) { .main { flex-direction: column; } .panel { width: 100%; } #map { height: 450px; } }
+    </style>
+</head>
+<body>
+    <div class="top-nav">
+        <span onclick="go('/index.html')">首页</span>
+        <span class="active" onclick="go('/map.html')">非遗地图</span>
+        <span onclick="go('/experience.html')">体验预约</span>
+        <span onclick="go('/mall.html')">文创商城</span>
+        <span onclick="go('/profile.html')">我的</span>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>临沭非遗文化旅游地图</h1>
+            <p>智能路线规划 · 真实道路导航 · 沉浸式文化体验</p>
+        </div>
+        <div class="main">
+            <div id="map"></div>
+            <div class="panel">
+                <h3><i class="fas fa-route"></i> 推荐游玩路线</h3>
+                <div class="route active" data-id="1">
+                    <h4>非遗精品短线</h4>
+                    <div class="desc">柳编工坊 → 虎头帽工坊 → 非遗馆</div>
+                    <div class="info"><span><i class="fas fa-road"></i> 驾车 2.3 公里</span><span><i class="fas fa-clock"></i> 耗时 10 分钟</span><span><i class="fas fa-microchip"></i> 游玩 2.5 小时</span></div>
+                </div>
+                <div class="route" data-id="2">
+                    <h4>民俗深度体验线</h4>
+                    <div class="desc">虎头帽工坊 → 非遗馆 → 柳编工坊</div>
+                    <div class="info"><span><i class="fas fa-road"></i> 驾车 3.1 公里</span><span><i class="fas fa-clock"></i> 耗时 12 分钟</span><span><i class="fas fa-microchip"></i> 游玩 3 小时</span></div>
+                </div>
+                <div class="route" data-id="3">
+                    <h4>全域全景环线</h4>
+                    <div class="desc">全覆盖非遗点位环线游览</div>
+                    <div class="info"><span><i class="fas fa-road"></i> 驾车 4.8 公里</span><span><i class="fas fa-clock"></i> 耗时 18 分钟</span><span><i class="fas fa-microchip"></i> 游玩 4 小时</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var routeData = {
+            1: [{lng:118.740, lat:34.960, name:"柳编工坊"},{lng:118.720, lat:34.970, name:"虎头帽工坊"},{lng:118.750, lat:34.955, name:"非遗馆"}],
+            2: [{lng:118.720, lat:34.970, name:"虎头帽工坊"},{lng:118.750, lat:34.955, name:"非遗馆"},{lng:118.740, lat:34.960, name:"柳编工坊"}],
+            3: [{lng:118.740, lat:34.960, name:"柳编工坊"},{lng:118.720, lat:34.970, name:"虎头帽工坊"},{lng:118.750, lat:34.955, name:"非遗馆"},{lng:118.740, lat:34.960, name:"柳编工坊"}]
+        };
+        var map, currentLine = null, currentMarkers = [];
+
+        function go(url) { location.href = url; }
+
+        function initMap() {
+            map = new BMapGL.Map("map");
+            map.centerAndZoom(new BMapGL.Point(118.74, 34.96), 15);
+            map.enableScrollWheelZoom(true);
+            loadRoute(1);
+        }
+
+        function clearAll() {
+            if (currentLine) { map.removeOverlay(currentLine); currentLine = null; }
+            currentMarkers.forEach(function(m) { map.removeOverlay(m); });
+            currentMarkers = [];
+        }
+
+        function loadRoute(id) {
+            clearAll();
+            var data = routeData[id];
+            var points = data.map(function(p) { return new BMapGL.Point(p.lng, p.lat); });
+            data.forEach(function(p) {
+                var pt = new BMapGL.Point(p.lng, p.lat);
+                var m = new BMapGL.Marker(pt);
+                map.addOverlay(m);
+                currentMarkers.push(m);
+                var lbl = new BMapGL.Label(p.name, { position: pt, offset: new BMapGL.Size(10, -25) });
+                lbl.setStyle({ background: "#fff", padding: "3px 8px", borderRadius: 4, fontSize: 12, border: "1px solid #ddd" });
+                map.addOverlay(lbl);
+                currentMarkers.push(lbl);
+            });
+            var drive = new BMapGL.DrivingRoute(map, {
+                onSearchComplete: function(res) {
+                    var route = res.getPlan(0).getRoute(0);
+                    currentLine = new BMapGL.Polyline(route.getPath(), { strokeColor: "#1B6B4A", strokeWeight: 7, strokeOpacity: 0.9 });
+                    map.addOverlay(currentLine);
+                    map.setViewport(points);
+                }
+            });
+            drive.search(points[0], points[points.length-1], points.slice(1, -1));
+        }
+
+        document.querySelectorAll('.route').forEach(function(item) {
+            item.onclick = function() {
+                document.querySelectorAll('.route').forEach(function(i) { i.classList.remove('active'); });
+                item.classList.add('active');
+                loadRoute(item.dataset.id);
+            };
+        });
+
+        window.onload = initMap;
+    </script>
+</body>
+</html>

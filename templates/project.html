@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>智旅非遗 · 非遗项目</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .project-cover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+        }
+        .project-icon { font-size: 64px; margin-bottom: 12px; }
+        .project-name { font-size: 24px; font-weight: 700; margin-bottom: 8px; letter-spacing: 2px; }
+        .project-level { display: inline-block; background: rgba(255,255,255,0.18); padding: 4px 14px; border-radius: 15px; font-size: 12px; }
+        .info-card {
+            background: var(--bg-card);
+            margin: 12px 15px;
+            padding: 18px 20px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-light);
+        }
+        .info-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .info-content { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+        .inheritor-card {
+            display: flex;
+            gap: 14px;
+            padding: 16px;
+            background: #fff;
+            border-radius: 10px;
+            border: 1px solid var(--border-light);
+            margin-bottom: 10px;
+        }
+        .inheritor-avatar {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-header">
+        <span class="back-btn" onclick="go('/index.html')">←</span>
+        <h1>非遗项目详情</h1>
+        <span style="width:40px;"></span>
+    </div>
+
+    <div class="content-wrapper" id="projectContent">
+        <div class="loading">加载中...</div>
+    </div>
+
+    <div style="display:flex;gap:10px;padding:0 15px;margin-top:15px;padding-bottom:90px;">
+        <button class="btn btn-secondary" style="flex:1;padding:14px;border-radius:25px;font-size:15px;" onclick="go('/experience.html')">立即预约体验</button>
+        <button class="btn btn-primary" style="flex:1;padding:14px;border-radius:25px;font-size:15px;" onclick="go('/mall.html')">购买文创产品</button>
+    </div>
+
+    <div class="tab-bar">
+        <div class="tab-item active" onclick="go('/index.html')"><div class="tab-icon"><i class="fas fa-home"></i></div><div>首页</div></div>
+        <div class="tab-item" onclick="go('/map.html')"><div class="tab-icon"><i class="fas fa-map"></i></div><div>地图</div></div>
+        <div class="tab-item" onclick="go('/experience.html')"><div class="tab-icon"><i class="fas fa-calendar-check"></i></div><div>预约</div></div>
+        <div class="tab-item" onclick="go('/mall.html')"><div class="tab-icon"><i class="fas fa-store"></i></div><div>商城</div></div>
+        <div class="tab-item" onclick="go('/profile.html')"><div class="tab-icon"><i class="fas fa-user"></i></div><div>我的</div></div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+    <script>
+        async function loadProject() {
+            try {
+                const res = await fetch('/api/projects/1');
+                const data = await res.json();
+                if (data.code !== 0) {
+                    document.getElementById('projectContent').innerHTML = '<div class="empty-state"><div class="empty-icon"><i class="fas fa-circle-exclamation"></i></div><div class="empty-text">加载失败</div></div>';
+                    return;
+                }
+                const p = data.data;
+                const inheritors = await loadInheritors(p.id);
+                renderProject(p, inheritors);
+            } catch (e) {
+                document.getElementById('projectContent').innerHTML = '<div class="empty-state"><div class="empty-icon"><i class="fas fa-circle-exclamation"></i></div><div class="empty-text">加载失败</div></div>';
+            }
+        }
+
+        async function loadInheritors(projectId) {
+            try {
+                const res = await fetch('/api/inheritors');
+                const data = await res.json();
+                if (data.code === 0) return data.data.filter(i => i.project_id === projectId);
+            } catch (e) {}
+            return [];
+        }
+
+        function renderProject(p, inheritors) {
+            let ih = '';
+            if (inheritors.length > 0) {
+                ih = '<div class="info-card"><div class="info-title"><i class="fas fa-palette"></i> 传承人信息</div>' +
+                    inheritors.map(i =>
+                        '<div class="inheritor-card">' +
+                        '<div class="inheritor-avatar">' + (i.photo || '<i class="fas fa-user"></i>') + '</div>' +
+                        '<div class="inheritor-info">' +
+                        '<div class="inheritor-name">' + i.name + '</div>' +
+                        '<div class="inheritor-level">' + i.level + '</div>' +
+                        '<div class="inheritor-intro">从业 ' + i.years + ' 年</div>' +
+                        '</div></div>'
+                    ).join('') + '</div>';
+            }
+            document.getElementById('projectContent').innerHTML =
+                '<div class="project-cover">' +
+                '<div class="project-icon">' + p.icon + '</div>' +
+                '<div class="project-name">' + p.name + '</div>' +
+                '<span class="project-level">' + p.level + '</span>' +
+                '</div>' +
+                '<div class="info-card"><div class="info-title"><i class="fas fa-book-open"></i> 项目介绍</div><div class="info-content">' + p.description + '</div></div>' +
+                '<div class="info-card"><div class="info-title"><i class="fas fa-scroll"></i> 历史渊源</div><div class="info-content">' + p.history + '</div></div>' +
+                '<div class="info-card"><div class="info-title"><i class="fas fa-bullseye"></i> 技艺特色</div><div class="info-content">' + p.technique + '</div></div>' +
+                '<div class="info-card"><div class="info-title"><i class="fas fa-gem"></i> 传承价值</div><div class="info-content">' + p.value + '</div></div>' +
+                ih;
+        }
+
+        loadProject();
+    </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>智旅非遗 · 我的收藏</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="page-header">
+        <span class="back-btn" onclick="go('/profile.html')">←</span>
+        <h1>我的收藏</h1>
+        <span style="width:40px;"></span>
+    </div>
+
+    <div class="content-wrapper-padded">
+        <div class="filter-tabs">
+            <div class="filter-tab active" onclick="showTab('project', this)">非遗项目</div>
+            <div class="filter-tab" onclick="showTab('product', this)">文创商品</div>
+            <div class="filter-tab" onclick="showTab('route', this)">体验线路</div>
+        </div>
+
+        <div class="fav-card" onclick="go('/project.html')">
+            <div class="fav-image"><i class="fas fa-leaf"></i></div>
+            <div class="fav-info"><div class="fav-name">临沭柳编</div><div class="fav-desc">临沭柳编起源于明代，具有500多年历史，山东省非遗项目。</div></div>
+            <span style="color:var(--gold);font-size:18px;"><i class="fas fa-star"></i></span>
+        </div>
+
+        <div class="fav-card" onclick="go('/project2.html')">
+            <div class="fav-image"><i class="fas fa-ribbon"></i></div>
+            <div class="fav-info"><div class="fav-name">临沭虎头帽</div><div class="fav-desc">虎头帽是临沭地区传统儿童服饰，代表虎虎生威的吉祥寓意。</div></div>
+            <span style="color:var(--gold);font-size:18px;"><i class="fas fa-star"></i></span>
+        </div>
+
+        <div class="fav-card" onclick="go('/mall.html')">
+            <div class="fav-image"><i class="fas fa-jar"></i></div>
+            <div class="fav-info"><div class="fav-name">柳编艺术摆件</div><div class="fav-desc">艺术级柳编摆件，收藏佳品，区块链溯源保真。</div></div>
+            <span style="color:var(--gold);font-size:18px;"><i class="fas fa-star"></i></span>
+        </div>
+    </div>
+
+    <div class="tab-bar">
+        <div class="tab-item" onclick="go('/index.html')"><div class="tab-icon"><i class="fas fa-home"></i></div><div>首页</div></div>
+        <div class="tab-item" onclick="go('/map.html')"><div class="tab-icon"><i class="fas fa-map"></i></div><div>地图</div></div>
+        <div class="tab-item" onclick="go('/experience.html')"><div class="tab-icon"><i class="fas fa-calendar-check"></i></div><div>预约</div></div>
+        <div class="tab-item" onclick="go('/mall.html')"><div class="tab-icon"><i class="fas fa-store"></i></div><div>商城</div></div>
+        <div class="tab-item active" onclick="go('/profile.html')"><div class="tab-icon"><i class="fas fa-user"></i></div><div>我的</div></div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+    <script>
+        function showTab(tab, el) {
+            document.querySelectorAll('.filter-tab').forEach(function(t) { t.classList.remove('active'); });
+            if (el) el.classList.add('active');
+        }
+    </script>
+</body>
+</html>

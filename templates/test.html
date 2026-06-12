@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>Test</title>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css"></head>
+<body>
+    <h1>Test Page</h1>
+    <p>Server is working!</p>
+    <div id="products">Loading...</div>
+    <script>
+        fetch('/api/products')
+            .then(r => r.json())
+            .then(d => {
+                document.getElementById('products').innerHTML = '<pre>' + JSON.stringify(d, null, 2) + '</pre>';
+            });
+    </script>
+</body>
+</html>
